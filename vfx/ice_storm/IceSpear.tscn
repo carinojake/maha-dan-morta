@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="ArrayMesh" path="res://vfx/ice_storm/meshes/ice_spear_main.tres" id="1_mesh_main"]
+[ext_resource type="ArrayMesh" path="res://vfx/ice_storm/meshes/ice_crystal_shard.tres" id="2_mesh_shard"]
+[ext_resource type="Material" path="res://vfx/ice_storm/materials/mat_ice_spear.tres" id="3_mat_ice"]
+
+[node name="IceSpear" type="Node3D"]
+
+[node name="CrystalMesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mesh_main")
+surface_material_override/0 = ExtResource("3_mat_ice")
+
+[node name="SideShardLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9271839, -0.3746066, 0, 0.3746066, 0.9271839, 0, 0, 0, 1, -0.18, 0, 0.06)
+mesh = ExtResource("2_mesh_shard")
+surface_material_override/0 = ExtResource("3_mat_ice")
+
+[node name="SideShardRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9271839, 0.3746066, 0, -0.3746066, 0.9271839, 0, 0, 0, 1, 0.18, 0, -0.05)
+mesh = ExtResource("2_mesh_shard")
+surface_material_override/0 = ExtResource("3_mat_ice")

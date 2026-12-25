@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://vfx/ice_storm/shaders/ice_crystal.gdshader" id="1_shader_ice"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader_ice")
+shader_parameter/core_color = Color(0.18, 0.58, 0.92, 0.88)
+shader_parameter/surface_color = Color(0.64, 0.9, 1, 0.84)
+shader_parameter/rim_color = Color(0.88, 0.97, 1, 1)
+shader_parameter/emission_color = Color(0.16, 0.56, 1, 1)
+shader_parameter/emission_energy = 0.44
+shader_parameter/roughness_val = 0.1
+shader_parameter/metallic_val = 0.12
+shader_parameter/specular_val = 0.85
+shader_parameter/fresnel_power = 2.4
