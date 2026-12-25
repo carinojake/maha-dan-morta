@@ -61,6 +61,7 @@ static func _default_data() -> Dictionary:
 		"auto_attack": false,
 		"fx_reduced": false,
 		"shake_mode": "normal",
+		"quest_states": {},
 	}
 
 
@@ -167,6 +168,13 @@ static func sanitize_data(d: Dictionary) -> Dictionary:
 	var smode := str(d.get("shake_mode", "normal"))
 	data["shake_mode"] = smode if smode in ["normal", "low", "off"] else "normal"
 	data["cutin_enabled"] = cmode != "skip"
+	if d.has("quest_states") and typeof(d["quest_states"]) == TYPE_DICTIONARY:
+		var qs: Dictionary = {}
+		for qid in d["quest_states"].keys():
+			var entry: Variant = d["quest_states"][qid]
+			if typeof(entry) == TYPE_DICTIONARY:
+				qs[str(qid)] = entry.duplicate(true)
+		data["quest_states"] = qs
 	return data
 
 
@@ -350,3 +358,19 @@ static func update_chapter_record(data: Dictionary, chapter: int, elapsed: float
 		"new_damage": is_new_dmg,
 		"any_new": is_new_time or is_new_combo or is_new_dmg,
 	}
+
+
+static func get_quest_state(quest_id: String, path: String = DEFAULT_PATH) -> Dictionary:
+	var data := load_data(path)
+	var qs: Dictionary = data.get("quest_states", {})
+	if qs.has(quest_id) and typeof(qs[quest_id]) == TYPE_DICTIONARY:
+		return (qs[quest_id] as Dictionary).duplicate(true)
+	return {}
+
+
+static func set_quest_state(quest_id: String, state: Dictionary, path: String = DEFAULT_PATH) -> void:
+	var data := load_data(path)
+	if not data.has("quest_states") or typeof(data["quest_states"]) != TYPE_DICTIONARY:
+		data["quest_states"] = {}
+	data["quest_states"][quest_id] = state.duplicate(true)
+	save_data(data, path)

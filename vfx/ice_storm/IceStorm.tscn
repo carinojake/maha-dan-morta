@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://vfx/ice_storm/materials/mat_rune_outer.tres" id="1_mat_outer"]
+[ext_resource type="Material" path="res://vfx/ice_storm/materials/mat_rune_inner.tres" id="2_mat_inner"]
+[ext_resource type="PackedScene" path="res://vfx/ice_storm/IceSpear.tscn" id="3_ice_spear"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_outer"]
+size = Vector2(8, 8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_inner"]
+size = Vector2(6, 6)
+
+[node name="IceStorm" type="Node3D"]
+
+[node name="GroundDecals" type="Node3D" parent="."]
+
+[node name="MagicCircleOuter" type="MeshInstance3D" parent="GroundDecals"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.05, 0)
+mesh = SubResource("QuadMesh_outer")
+surface_material_override/0 = ExtResource("1_mat_outer")
+
+[node name="MagicCircleInner" type="MeshInstance3D" parent="GroundDecals"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.06, 0)
+mesh = SubResource("QuadMesh_inner")
+surface_material_override/0 = ExtResource("2_mat_inner")
+
+[node name="SpearFormation" type="Node3D" parent="."]
+
+[node name="HeroSpearCenter" parent="SpearFormation" instance=ExtResource("3_ice_spear")]
+transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 0, 0, 0)
+
+[node name="SpearNorth" parent="SpearFormation" instance=ExtResource("3_ice_spear")]
+transform = Transform3D(0.76, 0, 0, 0, 0.78, 0.11, 0, -0.11, 0.76, 0, 0, -2.05)
+
+[node name="SpearSouth" parent="SpearFormation" instance=ExtResource("3_ice_spear")]
+transform = Transform3D(-0.74, 0, 0.2, 0, 0.77, -0.1, -0.2, -0.1, -0.74, 0.15, 0, 2.05)
+
+[node name="SpearEast" parent="SpearFormation" instance=ExtResource("3_ice_spear")]
+transform = Transform3D(0.14, 0.1, -0.76, -0.12, 0.78, 0, 0.76, 0.12, 0.14, 2.15, 0, 0.2)
+
+[node name="SpearWest" parent="SpearFormation" instance=ExtResource("3_ice_spear")]
+transform = Transform3D(-0.14, -0.1, 0.76, 0.12, 0.78, 0, -0.76, 0.12, -0.14, -2.1, 0, -0.2)
+
+[node name="SpearNorthEast" parent="SpearFormation" instance=ExtResource("3_ice_spear")]
+transform = Transform3D(0.55, 0.08, -0.52, -0.07, 0.74, 0.07, 0.52, -0.07, 0.55, 1.55, 0, -1.45)
+
+[node name="SpearSouthWest" parent="SpearFormation" instance=ExtResource("3_ice_spear")]
+transform = Transform3D(-0.55, -0.08, 0.52, 0.07, 0.74, -0.07, -0.52, 0.07, -0.55, -1.5, 0, 1.45)

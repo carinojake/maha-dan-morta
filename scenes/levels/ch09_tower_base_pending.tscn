@@ -1,0 +1,71 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/q_ch09_sunless_gate.gd" id="1_quest"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/vfx_3d_bridge.tscn" id="2_bridge"]
+
+[node name="Ch09TowerBasePending" type="Node2D"]
+script = ExtResource("1_quest")
+
+[node name="BG_TowerRuins" type="Node2D" parent="."]
+
+[node name="Art_S01_TowerBackdrop_Slot" type="Marker2D" parent="BG_TowerRuins"]
+position = Vector2(640, 260)
+
+[node name="Art_S06_SunlessGate_Slot" type="Marker2D" parent="BG_TowerRuins"]
+position = Vector2(960, 340)
+
+[node name="MG_Actors" type="Node2D" parent="."]
+
+[node name="BaiXuefeng_Marker" type="Marker2D" parent="MG_Actors"]
+position = Vector2(540, 420)
+
+[node name="XiaoHuo_Marker" type="Marker2D" parent="MG_Actors"]
+position = Vector2(610, 430)
+
+[node name="MG_Interactables" type="Node2D" parent="."]
+
+[node name="SunStone_Node" type="Node2D" parent="MG_Interactables"]
+position = Vector2(640, 420)
+
+[node name="InkRift_Portal" type="Node2D" parent="MG_Interactables"]
+visible = false
+position = Vector2(920, 380)
+
+[node name="BrokenIronCrest_Pickup" type="Node2D" parent="MG_Interactables"]
+visible = false
+position = Vector2(860, 470)
+
+[node name="SunlessStair_Exit" type="Node2D" parent="MG_Interactables"]
+visible = false
+position = Vector2(1040, 440)
+
+[node name="VFX_Hooks" type="Node2D" parent="."]
+
+[node name="VFX_FrostRecoil_Anchor" type="Marker2D" parent="VFX_Hooks"]
+position = Vector2(540, 405)
+
+[node name="IceSpearBridge" parent="VFX_Hooks/VFX_FrostRecoil_Anchor" instance=ExtResource("2_bridge")]
+vfx_scene_path = "res://vfx/ice_storm/IceSpear.tscn"
+viewport_size = Vector2i(256, 256)
+camera_offset = Vector3(0, 3.2, 5.2)
+start_active = true
+
+[node name="VFX_SunStone_TriadSeal_Anchor" type="Marker2D" parent="VFX_Hooks"]
+visible = false
+position = Vector2(640, 410)
+
+[node name="TriadSealBridge" parent="VFX_Hooks/VFX_SunStone_TriadSeal_Anchor" instance=ExtResource("2_bridge")]
+vfx_scene_path = "res://vfx/ice_storm/IceSpear.tscn"
+viewport_size = Vector2i(256, 256)
+camera_offset = Vector3(0, 3.8, 5.6)
+
+[node name="VFX_InkRift_IceStorm_Anchor" type="Marker2D" parent="VFX_Hooks"]
+visible = false
+position = Vector2(920, 380)
+
+[node name="IceStormBridge" parent="VFX_Hooks/VFX_InkRift_IceStorm_Anchor" instance=ExtResource("2_bridge")]
+vfx_scene_path = "res://vfx/ice_storm/IceStorm.tscn"
+viewport_size = Vector2i(512, 512)
+camera_offset = Vector3(0, 6.2, 9.2)
+
+[node name="FG_InkMistLayer" type="Node2D" parent="."]

@@ -23,6 +23,7 @@ TESTS=(
   "tests/test_p3_polish_e2e.gd"
   "tests/test_hd2d_prototype_e2e.gd"
   "tests/test_quality_mission_e2e.gd"
+  "tests/test_q_ch09_sunless_gate.gd"
 )
 
 if [[ ! -d ".godot/imported" ]]; then
